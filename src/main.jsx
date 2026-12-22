@@ -87,25 +87,25 @@ function SectionHeading({kicker, title, desc, light=false}) {
   </div>;
 }
 const showcaseSlides = [
-  { label: "Power generation", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Solar energy", image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Wind power", image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Solar infrastructure", image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Electrical transmission", image: "https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Industrial engineering", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Energy storage", image: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Manufacturing", image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Industrial automation", image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1400&q=85" },
-  { label: "Infrastructure projects", image: "https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=85" }
+  { label: 'Visiontech Energy solutions', image: 'https://www.visiontechenergy.com/img/sli1.jfif' },
+  { label: 'Industrial product range', image: 'https://www.visiontechenergy.com/img/sli4.jfif' },
+  { label: 'Ball valves', image: 'https://www.visiontechenergy.com/img/ballvalve.jfif' },
+  { label: 'Butterfly valves', image: 'https://www.visiontechenergy.com/img/Butterfly%20Valve.jfif' },
+  { label: 'Gate valves', image: 'https://www.visiontechenergy.com/img/gatevalve.jfif' },
+  { label: 'Globe valves', image: 'https://www.visiontechenergy.com/img/globevalve.jfif' },
+  { label: 'Check valves', image: 'https://www.visiontechenergy.com/img/Check%20Valve.jfif' },
+  { label: 'Diaphragm valves', image: 'https://www.visiontechenergy.com/img/Diaphragm%20Valve.jfif' },
+  { label: 'Plug valves', image: 'https://www.visiontechenergy.com/img/Plug%20Valve1.jfif' },
+  { label: 'Industrial project gallery', image: 'https://www.visiontechenergy.com/img/p1.jfif' }
 ];
 
 const visualGallery = [
-  { title: "Valves & flow control", category: "PRODUCTS", image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=85" },
-  { title: "Pumps & process systems", category: "PRODUCTS", image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85" },
-  { title: "Power infrastructure", category: "PROJECTS", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" },
-  { title: "Engineering & fabrication", category: "ENGINEERING", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85" },
-  { title: "Industrial automation", category: "ENGINEERING", image: "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85" },
-  { title: "Plant & piping solutions", category: "PROJECTS", image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=85" },
+  { title: 'Valves & flow control', category: 'PRODUCTS', image: 'https://www.visiontechenergy.com/img/ballvalve.jfif' },
+  { title: 'Pumps & process systems', category: 'PRODUCTS', image: 'https://www.visiontechenergy.com/img/Industrial%20Gear%20Pump.jfif' },
+  { title: 'Industrial project gallery', category: 'PROJECTS', image: 'https://www.visiontechenergy.com/img/p1.jfif' },
+  { title: 'Pipe fittings & flanges', category: 'PRODUCTS', image: 'https://www.visiontechenergy.com/img/pipfiting.jfif' },
+  { title: 'Actuators & automation', category: 'ENGINEERING', image: 'https://www.visiontechenergy.com/img/ACTUATORS.jfif' },
+  { title: 'Project installation', category: 'PROJECTS', image: 'https://www.visiontechenergy.com/img/p2.jfif' }
 ];
 
 function ScreensaverShowcase() {
