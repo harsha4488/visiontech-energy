@@ -92,6 +92,18 @@ const showcaseSlides = [
   { title: "Powering critical infrastructure", label: "POWER & UTILITIES", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1800&q=88", text: "Supporting the systems and facilities that keep industry moving." },
   { title: "Precision at every stage", label: "DESIGN & MANUFACTURING", image: "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1800&q=88", text: "From reverse engineering to detailed design and validation." },
   { title: "Projects delivered end to end", label: "TURNKEY PROJECTS", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1800&q=88", text: "Integrated project capabilities from planning through commissioning." },
+  { title: "Precision components. Dependable motion.", label: "BEARINGS & PRECISION PRODUCTS", image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1800&q=88", text: "Supporting accuracy, performance and dependable industrial operations." },
+  { title: "Connecting systems with confidence", label: "PIPING & INSTALLATION", image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1800&q=88", text: "Integrated piping and project services for critical applications." },
+  { title: "Built for demanding environments", label: "INDUSTRIAL FACILITIES", image: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1800&q=88", text: "Product and engineering capabilities across industrial sectors." },
+];
+
+const visualGallery = [
+  { title: "Valves & flow control", category: "PRODUCTS", image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=900&q=85" },
+  { title: "Pumps & process systems", category: "PRODUCTS", image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=85" },
+  { title: "Power infrastructure", category: "PROJECTS", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85" },
+  { title: "Engineering & fabrication", category: "ENGINEERING", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=85" },
+  { title: "Industrial automation", category: "ENGINEERING", image: "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=900&q=85" },
+  { title: "Plant & piping solutions", category: "PROJECTS", image: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=85" },
 ];
 
 function ScreensaverShowcase() {
@@ -156,6 +168,19 @@ function App() {
       </section>
 
       <ScreensaverShowcase />
+
+      <section className="visual-gallery section-pad" id="gallery">
+        <div className="container">
+          <SectionHeading kicker="Inside Visiontech Energy" title="A closer look at industry." desc="Explore industrial environments, equipment and engineering themes across our business segments." />
+          <div className="visual-gallery-grid">
+            {visualGallery.map((item, i) => <a className={`visual-tile visual-tile-${i + 1}`} href="#contact" key={item.title}>
+              <img src={item.image} alt={item.title} loading="lazy" />
+              <span className="visual-shade" />
+              <span className="visual-tile-copy"><small>{item.category}</small><b>{item.title}</b><i>Enquire <ArrowUpRight size={15}/></i></span>
+            </a>)}
+          </div>
+        </div>
+      </section>
 
       <section className="distribution section-pad" id="distribution">
         <div className="container">
