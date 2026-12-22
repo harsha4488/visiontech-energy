@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight, ArrowUpRight, Menu, X, ChevronDown, Factory, Zap, Settings,
@@ -56,9 +56,9 @@ const industries = ["Refinery", "Power", "Pharma", "Food & Beverage", "Chemical"
 const clients = ["Reliance", "L&T Energy", "Aarti Industries", "SRF", "Adani Wilmar", "Nayara Energy", "IFFCO", "Atul", "Ambuja Cement", "UPL", "Lanxess", "Bosch", "Tata Projects", "Alfa Laval"];
 
 function Logo() {
-  return <a className="brand" href="#home" aria-label="Visiontech Energy Solutions home">
+  return <a className="brand" href="#home" aria-label="Visiontech Energy home">
     <span className="brand-mark"><i></i><b></b><em></em></span>
-    <span><strong>VISIONTECH</strong><small>ENERGY SOLUTIONS</small><sup>Delivering value proposition</sup></span>
+    <span><strong>VISIONTECH</strong><small>ENERGY</small><sup>Delivering value proposition</sup></span>
   </a>;
 }
 function Header() {
@@ -86,6 +86,36 @@ function SectionHeading({kicker, title, desc, light=false}) {
     {desc && <p>{desc}</p>}
   </div>;
 }
+const showcaseSlides = [
+  { title: "Industrial systems in motion", label: "ENGINEERING & OPERATIONS", image: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1800&q=88", text: "Practical engineering expertise for complex industrial environments." },
+  { title: "Built around reliable flow", label: "VALVES & PROCESS EQUIPMENT", image: "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=1800&q=88", text: "Product solutions supporting process, power and manufacturing operations." },
+  { title: "Powering critical infrastructure", label: "POWER & UTILITIES", image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1800&q=88", text: "Supporting the systems and facilities that keep industry moving." },
+  { title: "Precision at every stage", label: "DESIGN & MANUFACTURING", image: "https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1800&q=88", text: "From reverse engineering to detailed design and validation." },
+  { title: "Projects delivered end to end", label: "TURNKEY PROJECTS", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1800&q=88", text: "Integrated project capabilities from planning through commissioning." },
+];
+
+function ScreensaverShowcase() {
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => setSlide(current => (current + 1) % showcaseSlides.length), 5200);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+  const current = showcaseSlides[slide];
+  return <section className="showcase" aria-label="Visiontech Energy visual showcase" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="showcase-image" key={current.image} style={{backgroundImage: `linear-gradient(90deg,rgba(4,18,35,.88),rgba(4,18,35,.22)),url(${current.image})`}} />
+    <div className="showcase-grain" />
+    <div className="container showcase-content">
+      <span className="kicker">VISIONTECH ENERGY / {current.label}</span>
+      <h2>{current.title}</h2>
+      <p>{current.text}</p>
+      <a className="btn btn-primary" href="#projects">Explore our capabilities <ArrowRight size={17}/></a>
+      <div className="showcase-controls"><span>0{slide + 1} <i>/ 0{showcaseSlides.length}</i></span><div className="showcase-dots">{showcaseSlides.map((item, i) => <button key={item.title} aria-label={`Show slide ${i + 1}`} className={i === slide ? "active" : ""} onClick={() => setSlide(i)} />)}</div><button className="pause-button" onClick={() => setPaused(!paused)}>{paused ? "PLAY" : "PAUSE"}</button></div>
+    </div>
+  </section>;
+}
+
 function App() {
   const [active, setActive] = useState("all");
   return <>
@@ -111,7 +141,7 @@ function App() {
             <div className="orbit orbit-one"></div><div className="orbit orbit-two"></div>
           </div>
         </div>
-        <div className="hero-bottom"><div className="container bottom-inner"><span>VISIONTECH ENERGY SOLUTIONS</span><span>Products · Projects · Engineering</span></div></div>
+        <div className="hero-bottom"><div className="container bottom-inner"><span>VISIONTECH ENERGY</span><span>Products · Projects · Engineering</span></div></div>
       </section>
 
       <section className="intro section-pad" id="segments">
@@ -124,6 +154,8 @@ function App() {
           </div>
         </div>
       </section>
+
+      <ScreensaverShowcase />
 
       <section className="distribution section-pad" id="distribution">
         <div className="container">
@@ -162,7 +194,7 @@ function App() {
 
       <section className="cta-section" id="contact"><div className="container cta-inner"><div><span className="kicker">Let's build what’s next</span><h2>Have a project<br/>in mind?</h2><p>Connect with our team to discuss products, sourcing requirements or turnkey project needs.</p></div><div className="contact-panel"><div className="contact-row"><span className="contact-icon"><Mail/></span><div><small>General enquiries</small><a href={`mailto:${email}`}>{email}</a></div></div><div className="contact-row"><span className="contact-icon"><Mail/></span><div><small>Sales enquiries</small><a href={`mailto:${salesEmail}`}>{salesEmail}</a></div></div><div className="contact-row"><span className="contact-icon"><Phone/></span><div><small>Contact</small><a href="tel:+919604809099">+91 96048 09099</a><small>Mr. Vadiraj Galagali</small></div></div><div className="contact-row"><span className="contact-icon"><MapPin/></span><div><small>Office</small><p>Vedas Center, First Floor, Office No. 11,<br/>DP Road, Aundh, Pune – 411007, Maharashtra, India</p></div></div><a className="btn btn-primary contact-button" href={`mailto:${salesEmail}?subject=Enquiry%20-%20Visiontech%20Energy%20Solutions`}>Send an enquiry <ArrowUpRight size={17}/></a></div></div></section>
     </main>
-    <footer className="footer"><div className="container footer-top"><Logo/><p>Delivering value proposition through industrial products, project execution and engineering services.</p><a href="#home" className="back-top">Back to top ↑</a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Visiontech Energy Solutions. All rights reserved.</span><span>Industrial solutions partner</span></div></footer>
+    <footer className="footer"><div className="container footer-top"><Logo/><p>Delivering value proposition through industrial products, project execution and engineering services.</p><a href="#home" className="back-top">Back to top ↑</a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Visiontech Energy. All rights reserved.</span><span>Industrial solutions partner</span></div></footer>
   </>;
 }
 createRoot(document.getElementById("root")).render(<App />);
